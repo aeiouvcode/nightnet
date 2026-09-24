@@ -1561,7 +1561,8 @@ func _tick_camera(dt: float) -> void:
 		focus = focus.lerp((bpos + RIM_C) * 0.5, 0.45)
 	if state == "title":
 		var t := Time.get_ticks_msec() * 0.0001
-		want_pos = Vector3(sin(t) * 3.0 + 3.0, 2.2, 10.5)
+		# keep the idle orbit well behind the player so it never clips into a close-up
+		want_pos = Vector3(sin(t) * 2.0 + 1.0, 3.0, 14.5)
 		focus = Vector3(0.5, 2.0, 3.0)
 	var k := 1.0 - exp(-dt * 3.5)
 	cam_pos_s = cam_pos_s.lerp(want_pos, k)
