@@ -29,13 +29,18 @@
     // --noforward is the negative control: the button keeps its stop and its name and forwards
     // nothing, which is the failure this whole file exists to catch.
     if (window.__kbNoForward) { (window.__kbNoForwarded = window.__kbNoForwarded || []).push(code); return; }
+    // THE TARGET IS THE CANVAS, because that is where the engine listens: index.js registers its
+    // key handlers with GodotEventListeners.add(GodotConfig.canvas, "keydown"/"keyup") and on the
+    // hidden IME element, and nowhere else - there is no listener on window or document. An event
+    // dispatched on window therefore never reaches the game at all, and dispatching it on both
+    // window and document delivered it twice to anything that did listen on window. One event, on
+    // the canvas, bubbling, is what a real key press looks like.
+    var target = document.getElementById('canvas') || document.body;
     var down = new KeyboardEvent('keydown', { code: code, key: key, bubbles: true, cancelable: true });
-    window.dispatchEvent(down);
-    document.dispatchEvent(down);
+    target.dispatchEvent(down);
     setTimeout(function () {
       var up = new KeyboardEvent('keyup', { code: code, key: key, bubbles: true, cancelable: true });
-      window.dispatchEvent(up);
-      document.dispatchEvent(up);
+      target.dispatchEvent(up);
     }, hold);
   }
 
