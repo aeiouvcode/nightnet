@@ -98,8 +98,8 @@ html.kb #canvas:focus-visible {
 <style>body{background:#07080d}</style>
 	</head>
 	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+		<canvas id="canvas" role="application" aria-label="Nightnet, a basketball game. Arrow keys or W A S D move, Space shoots, M toggles the sound, and Space or Enter starts.">
+			Nightnet needs a browser with canvas support and JavaScript enabled.
 		</canvas>
 
 		<noscript>
@@ -113,8 +113,9 @@ html.kb #canvas:focus-visible {
 		</div>
 
 		<script src="index.js"></script>
+		<script src="kb-controls.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":159648,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":159648,"index.wasm":35376909},"focusCanvas":false,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
